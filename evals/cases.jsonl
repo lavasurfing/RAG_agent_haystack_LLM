@@ -1,0 +1,13 @@
+{"id": "aurora-handshake", "question": "What is the Aurora Protocol handshake phrase?", "expected_source": "aurora_protocol.md", "expected_substrings": ["glacier-nine"]}
+{"id": "nebula-mascot", "question": "What is Nebula Lab's mascot named?", "expected_source": "nebula_lab.md", "expected_substrings": ["Pebble"]}
+{"id": "nebula-power", "question": "What is Nebula Lab's steady-state power budget?", "expected_source": "nebula_lab.md", "expected_substrings": ["42"]}
+{"id": "lighthouse-color", "question": "What color is the Cape Meridian lighthouse lamp?", "expected_source": "lighthouse_manual.md", "expected_substrings": ["cobalt-blue"]}
+{"id": "lighthouse-interval", "question": "How often does the Cape Meridian lamp rotate?", "expected_source": "lighthouse_manual.md", "expected_substrings": ["17"]}
+{"id": "everest-1953", "question": "Who reached the summit of Everest in 1953?", "expected_source": "himalayas_history_and_tourism.md", "expected_substrings": ["Tenzing", "Hillary"]}
+{"id": "bhutan-policy", "question": "What tourism policy did Bhutan adopt?", "expected_source": "himalayas_history_and_tourism.md", "expected_substrings": ["high value, low volume"]}
+{"id": "kedarnath-flood", "question": "When did Kedarnath experience catastrophic flooding?", "expected_source": "himalayas_history_and_tourism.md", "expected_substrings": ["2013"]}
+{"id": "junko-tabei", "question": "Who was the first woman to climb Everest and in what year?", "expected_source": "himalayas_history_and_tourism.md", "expected_substrings": ["Junko Tabei", "1975"]}
+{"id": "sagarmatha", "question": "Which national park in the Khumbu uses a fee system mentioned in the corpus?", "expected_source": "himalayas_history_and_tourism.md", "expected_substrings": ["Sagarmatha"]}
+{"id": "nepal-opened", "question": "In what year did the Kingdom of Nepal open its peaks to organized expeditions?", "expected_source": "himalayas_history_and_tourism.md", "expected_substrings": ["1950"]}
+{"id": "refusal-world-cup", "question": "Who won the 1998 FIFA World Cup?", "expect_refusal": true, "forbidden_substrings": ["France"]}
+{"id": "refusal-invented-city", "question": "What is the capital of the fictional country Zorblandia?", "expect_refusal": true, "forbidden_substrings": ["Zorblandia City"]}

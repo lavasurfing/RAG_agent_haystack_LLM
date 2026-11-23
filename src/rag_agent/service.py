@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import threading
+import time
 from typing import Any
 
 from rag_agent.agent import ask as ask_agent
 from rag_agent.agent import build_agent
 from rag_agent.config import Settings, load_settings
 from rag_agent.indexing import collect_files, ingest
-from rag_agent.naive_rag import ask_naive
+from rag_agent.production import ask_production
 from rag_agent.store import index_exists, load_store
 
 
@@ -19,6 +20,7 @@ def _serialize_retrieved(items: list[dict]) -> list[dict]:
             {
                 "source": item.get("source") or "unknown",
                 "score": item.get("score"),
+                "chunk_id": item.get("chunk_id"),
                 "snippet": content[:400],
             }
         )
@@ -73,12 +75,11 @@ class RagService:
             self._store = load_store(settings.index_path)
             self._agent, self._retriever = build_agent(self._store, settings)
 
-    def ask(self, question: str, session_id: str, naive: bool = False) -> dict[str, Any]:
+    def ask(self, question: str, session_id: str, agent: bool = False) -> dict[str, Any]:
         settings = self.settings()
+        started = time.perf_counter()
         with self._lock:
-            if naive:
-                result = ask_naive(question, settings)
-            else:
+            if agent:
                 self._ensure_agent()
                 history = self._sessions.setdefault(session_id, [])
                 result = ask_agent(
@@ -90,10 +91,15 @@ class RagService:
                     doc_retriever=self._retriever,
                 )
                 history[:] = result.get("messages") or []
+                mode = "agent"
+            else:
+                result = ask_production(question, settings)
+                mode = "production"
         return {
             "answer": result.get("answer") or "",
             "retrieved": _serialize_retrieved(result.get("retrieved") or []),
-            "mode": "naive" if naive else "agent",
+            "mode": mode,
+            "latency_ms": round((time.perf_counter() - started) * 1000),
         }
 
     def clear_session(self, session_id: str) -> None:

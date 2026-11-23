@@ -106,12 +106,13 @@ form.addEventListener("submit", async (event) => {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: headers({ "Content-Type": "application/json" }),
-      body: JSON.stringify({ question, naive: naiveToggle.checked }),
+      body: JSON.stringify({ question, agent: naiveToggle.checked }),
     });
     if (!res.ok) throw new Error(await parseError(res));
     const data = await res.json();
     addBubble("assistant", data.answer || "(empty)", data.retrieved || []);
-    setHint(data.mode === "naive" ? "Naive RAG" : "Agent");
+    const latency = data.latency_ms != null ? ` · ${data.latency_ms} ms` : "";
+    setHint((data.mode === "agent" ? "Agent" : "Production") + latency);
   } catch (err) {
     addBubble("assistant", err.message || "Request failed");
     setHint(err.message, true);

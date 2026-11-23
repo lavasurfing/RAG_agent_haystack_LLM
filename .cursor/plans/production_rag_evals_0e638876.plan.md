@@ -4,13 +4,13 @@ overview: Upgrade the existing Cohere Haystack RAG from dense-only retrieval to 
 todos:
   - id: hybrid-rerank
     content: Hybrid BM25+dense retrieval, Cohere rerank, tighter chunks, grounded prompt
-    status: pending
+    status: completed
   - id: api-default
     content: Make production pipeline the default chat path; return latency and scores
-    status: pending
+    status: completed
   - id: eval-suite
     content: Golden JSONL, eval CLI, report JSON, 0.8 pass gate
-    status: pending
+    status: completed
 isProject: false
 ---
 

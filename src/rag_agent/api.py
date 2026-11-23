@@ -17,7 +17,7 @@ app = FastAPI(title="RAG Agent", version="0.1.0")
 
 class ChatRequest(BaseModel):
     question: str = Field(min_length=1)
-    naive: bool = False
+    agent: bool = False
 
 
 def _session_id(x_session_id: str | None) -> str:
@@ -64,7 +64,7 @@ async def api_upload(files: list[UploadFile] = File(...)) -> dict:
 @app.post("/api/chat")
 def api_chat(body: ChatRequest, x_session_id: str | None = Header(default=None)) -> dict:
     try:
-        return service.ask(body.question.strip(), _session_id(x_session_id), naive=body.naive)
+        return service.ask(body.question.strip(), _session_id(x_session_id), agent=body.agent)
     except FileNotFoundError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except Exception as exc:

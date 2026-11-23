@@ -6,8 +6,9 @@ import sys
 from rag_agent.agent import ask as ask_agent
 from rag_agent.agent import build_agent
 from rag_agent.config import load_settings
+from rag_agent.evals import evaluate, format_report, write_report
 from rag_agent.indexing import ingest
-from rag_agent.naive_rag import ask_naive
+from rag_agent.production import ask_production
 from rag_agent.store import load_store
 
 
@@ -56,17 +57,31 @@ def _print_result(result: dict) -> None:
         print("Retrieved:", ", ".join(sorted(sources)))
 
 
+def cmd_eval(args: argparse.Namespace) -> int:
+    settings = load_settings()
+    production = evaluate(settings, agent=False)
+    sections = [production]
+    if args.agent:
+        sections.append(evaluate(settings, agent=True))
+    report = {"runs": sections}
+    path = write_report(report)
+    for section in sections:
+        print(format_report(section))
+    print(f"Report: {path}")
+    return 0 if production["passed"] else 1
+
+
 def cmd_chat(args: argparse.Namespace) -> int:
     settings = load_settings()
-    if args.naive:
-        ask_fn = lambda q: ask_naive(q, settings)
+    if not args.agent:
+        ask_fn = lambda q: ask_production(q, settings)
         agent = None
         history: list = []
     else:
         if "plus-05-2026" in settings.chat_model:
             print(
                 "Warning: this chat model does not support Haystack tool calling. "
-                "Set COHERE_CHAT_MODEL=command-a-03-2025 or pass --naive.",
+                "Set COHERE_CHAT_MODEL=command-a-03-2025, or omit --agent.",
                 file=sys.stderr,
             )
         store = load_store(settings.index_path)
@@ -124,11 +139,19 @@ def main(argv: list[str] | None = None) -> None:
     chat_p = sub.add_parser("chat", help="Ask questions over the index")
     chat_p.add_argument("-q", "--question", help="Single question (skip REPL)")
     chat_p.add_argument(
-        "--naive",
+        "--agent",
         action="store_true",
-        help="Always retrieve then generate (no tool-calling agent)",
+        help="Use the tool-calling agent instead of the production pipeline",
     )
     chat_p.set_defaults(func=cmd_chat)
+
+    eval_p = sub.add_parser("eval", help="Score the golden set")
+    eval_p.add_argument(
+        "--agent",
+        action="store_true",
+        help="Also score the tool-calling agent (does not affect the pass/fail exit code)",
+    )
+    eval_p.set_defaults(func=cmd_eval)
 
     serve_p = sub.add_parser("serve", help="Open the web UI")
     serve_p.add_argument("--host", default="127.0.0.1")

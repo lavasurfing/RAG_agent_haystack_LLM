@@ -17,8 +17,10 @@ class Settings:
     data_dir: Path
     index_path: Path
     top_k: int
-    split_length: int = 400
-    split_overlap: int = 50
+    retrieve_k: int
+    rerank_model: str
+    split_length: int = 200
+    split_overlap: int = 40
 
 
 def load_settings() -> Settings:
@@ -41,4 +43,6 @@ def load_settings() -> Settings:
         data_dir=data_dir,
         index_path=index_path,
         top_k=int(os.getenv("TOP_K", "5")),
+        retrieve_k=int(os.getenv("RETRIEVE_K", "20")),
+        rerank_model=os.getenv("COHERE_RERANK_MODEL", "rerank-v3.5"),
     )

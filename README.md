@@ -35,7 +35,8 @@ CLI is still available:
 ```bash
 python -m rag_agent chat
 python -m rag_agent chat -q "What is the Aurora Protocol handshake?"
-python -m rag_agent chat --naive -q "What is Cape Meridian's lamp color?"
+python -m rag_agent chat --agent -q "What is Cape Meridian's lamp color?"
+python -m rag_agent eval
 python -m rag_agent ping
 ```
 
@@ -51,7 +52,9 @@ Add files under `data/raw/` (`.md`, `.txt`, `.pdf`) and run `ingest` again.
 
 Override with `COHERE_CHAT_MODEL` and `COHERE_EMBED_MODEL`. Re-ingest after changing the embed model.
 
-`command-a-plus-05-2026` is a valid Cohere chat model but rejects Haystack's tool-calling format (`tool_plan`). Keep `command-a-03-2025` (or `command-r-plus-08-2024`) for `python -m rag_agent chat`. Use `--naive` if you want Plus without tools.
+Default chat is the production pipeline: BM25 plus embeddings, reciprocal rank fusion, then Cohere rerank. `--agent` keeps the tool-calling loop. `python -m rag_agent eval` scores `evals/cases.jsonl` and exits 1 if hit rate or answer rate is below 0.8. Re-ingest after changing chunk size or the embed model.
+
+`command-a-plus-05-2026` rejects Haystack tool calling. Use `command-a-03-2025` for `--agent`. The production path can use either chat model.
 
 ## Layout
 
