@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-agent"
+version = "0.1.0"
+description = "Haystack RAG agent using Cohere chat and embeddings"
+requires-python = ">=3.11"
+dependencies = [
+    "haystack-ai>=2.9",
+    "cohere-haystack",
+    "cohere",
+    "pypdf",
+    "python-dotenv",
+    "markdown-it-py",
+    "mdit_plain",
+    "fastapi",
+    "uvicorn[standard]",
+    "python-multipart",
+]
+
+[project.scripts]
+rag-agent = "rag_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rag_agent = ["static/*"]

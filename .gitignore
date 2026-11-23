@@ -1,0 +1,13 @@
+.env
+venv/
+.venv/
+data/index/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+*.pkl

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Corpus desk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="rail">
+        <p class="eyebrow">Local RAG</p>
+        <h1>Corpus desk</h1>
+        <p class="lede">Ask only what lives in your files. Answers cite sources.</p>
+        <dl class="meta" id="status-meta">
+          <div><dt>Chat</dt><dd id="chat-model">—</dd></div>
+          <div><dt>Embed</dt><dd id="embed-model">—</dd></div>
+          <div><dt>Chunks</dt><dd id="chunk-count">—</dd></div>
+        </dl>
+        <div class="files" id="file-list"></div>
+        <label class="mode">
+          <input type="checkbox" id="naive-toggle" />
+          Naive RAG (no tools)
+        </label>
+        <div class="actions">
+          <label class="btn ghost">
+            Add files
+            <input id="file-input" type="file" accept=".md,.txt,.pdf,.markdown" multiple hidden />
+          </label>
+          <button class="btn" id="ingest-btn" type="button">Re-index</button>
+          <button class="btn ghost" id="reset-btn" type="button">New chat</button>
+        </div>
+        <p class="hint" id="status-hint"></p>
+      </aside>
+      <main class="stage">
+        <div class="transcript" id="transcript"></div>
+        <form class="composer" id="chat-form">
+          <textarea
+            id="question"
+            rows="2"
+            placeholder="Ask about the indexed corpus…"
+            required
+          ></textarea>
+          <button class="btn send" type="submit" id="send-btn">Send</button>
+        </form>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
