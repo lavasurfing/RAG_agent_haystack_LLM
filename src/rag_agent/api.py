@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, File, Header, HTTPException, UploadFile
@@ -24,6 +25,11 @@ def _session_id(x_session_id: str | None) -> str:
     return (x_session_id or "default").strip() or "default"
 
 
+@app.get("/health")
+def health() -> dict:
+    return {"ok": True}
+
+
 @app.get("/api/status")
 def api_status() -> dict:
     return service.status()
@@ -39,6 +45,8 @@ def api_ingest() -> dict:
 
 @app.post("/api/upload")
 async def api_upload(files: list[UploadFile] = File(...)) -> dict:
+    if os.getenv("DISABLE_UPLOADS", "").lower() in {"1", "true", "yes"}:
+        raise HTTPException(status_code=403, detail="Uploads are disabled on this instance.")
     settings = service.settings()
     settings.data_dir.mkdir(parents=True, exist_ok=True)
     saved: list[str] = []

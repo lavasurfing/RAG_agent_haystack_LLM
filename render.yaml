@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: rag-agent
+    runtime: python
+    plan: starter
+    buildCommand: pip install -e .
+    startCommand: python -m rag_agent ingest && python -m rag_agent serve
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: COHERE_API_KEY
+        sync: false
+      - key: COHERE_CHAT_MODEL
+        value: command-a-03-2025
+      - key: COHERE_EMBED_MODEL
+        value: embed-english-v3.0
+      - key: COHERE_RERANK_MODEL
+        value: rerank-v3.5
+      - key: DATA_DIR
+        value: data/raw
+      - key: INDEX_PATH
+        value: data/index
+      - key: TOP_K
+        value: "5"
+      - key: RETRIEVE_K
+        value: "20"
+      - key: DISABLE_UPLOADS
+        value: "1"

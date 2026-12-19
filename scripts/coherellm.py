@@ -1,5 +1,3 @@
-"""Cohere smoke test. Uses COHERE_API_KEY from .env — never hardcode keys."""
-
 from haystack.dataclasses import ChatMessage
 from haystack.utils import Secret
 from haystack_integrations.components.generators.cohere import CohereChatGenerator

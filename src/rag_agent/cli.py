@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 
 from rag_agent.agent import ask as ask_agent
@@ -154,8 +155,17 @@ def main(argv: list[str] | None = None) -> None:
     eval_p.set_defaults(func=cmd_eval)
 
     serve_p = sub.add_parser("serve", help="Open the web UI")
-    serve_p.add_argument("--host", default="127.0.0.1")
-    serve_p.add_argument("--port", type=int, default=8000)
+    serve_p.add_argument(
+        "--host",
+        default="0.0.0.0" if os.getenv("PORT") else "127.0.0.1",
+        help="Bind address. Defaults to 0.0.0.0 when PORT is set (PaaS).",
+    )
+    serve_p.add_argument(
+        "--port",
+        type=int,
+        default=int(os.getenv("PORT", "8000")),
+        help="Port. Defaults to $PORT or 8000.",
+    )
     serve_p.add_argument("--reload", action="store_true")
     serve_p.set_defaults(func=cmd_serve)
 
